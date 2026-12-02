@@ -3,350 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>진안군가족센터 TKI 갈등 대응 유형 자가진단 테스트 (30문항)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <title>진안군가족센터 TKI 갈등관리 유형 진단</title>
   <style>
-    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background-color: #f8fafc; }
-    .option-card input:checked + div {
-      background-color: #4f46e5;
-      color: #ffffff;
-      border-color: #4f46e5;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent-bg: #eff6ff;
+      --top-badge: #1e40af;
     }
-    .option-card input:checked + div span { color: #e0e7ff; }
-    @media print {
-      .no-print { display: none !important; }
-      body { background-color: #ffffff; }
-      #resultSection { box-shadow: none !important; border: 1px solid #e2e8f0; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px 16px 60px;
     }
-  </style>
-</head>
-<body class="text-slate-800 antialiased">
-
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <span class="bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-md tracking-wide">TKI</span>
-        <span class="font-bold text-slate-800 text-sm sm:text-base tracking-tight">진안군가족센터 갈등 대응 유형 자가진단</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <div class="w-24 sm:w-36 h-2 bg-slate-200 rounded-full overflow-hidden">
-          <div id="progressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <span id="progressText" class="text-xs sm:text-sm font-bold text-indigo-600 whitespace-nowrap">0 / 30 문항 완료</span>
-        <button type="button" onclick="resetSurvey()" class="text-xs text-slate-500 hover:text-slate-800 border border-slate-300 rounded-md px-2.5 py-1 transition">초기화</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="max-w-3xl mx-auto px-4 py-8">
-    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-6 no-print">
-      <div class="inline-block bg-indigo-50 text-indigo-600 text-xs font-bold px-3 py-1 rounded-full mb-3">
-        Thomas-Kilmann Conflict Mode Instrument (30문항 심화형)
-      </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
-        진안군가족센터 TKI 갈등 대응 유형 자가진단 테스트
-      </h1>
-      <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
-        평소 의견 충돌이나 갈등 상황이 발생했을 때 <strong>내가 실제로 취하는 행동</strong>을 떠올리며 아래 30개 문항에 응답해 주세요. 정답은 없으며, 솔직하게 응답할수록 정확한 갈등 대응 프로필을 확인할 수 있습니다.
-      </p>
-
-      <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 mb-6">
-        <p class="text-xs font-bold text-slate-500 mb-3">응답 척도 안내 (1점 ~ 5점)</p>
-        <div class="grid grid-cols-5 gap-2 text-center">
-          <div class="bg-white border border-slate-200 rounded-lg py-2 px-1">
-            <div class="text-indigo-600 font-extrabold text-sm">1점</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">전혀 아님</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-lg py-2 px-1">
-            <div class="text-indigo-600 font-extrabold text-sm">2점</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">별로 아님</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-lg py-2 px-1">
-            <div class="text-indigo-600 font-extrabold text-sm">3점</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">보통</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-lg py-2 px-1">
-            <div class="text-indigo-600 font-extrabold text-sm">4점</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">자주 그럼</div>
-          </div>
-          <div class="bg-white border border-slate-200 rounded-lg py-2 px-1">
-            <div class="text-indigo-600 font-extrabold text-sm">5점</div>
-            <div class="text-[11px] text-slate-500 mt-0.5">항상 그럼</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-indigo-50/60 rounded-xl border border-indigo-100 p-4">
-        <label for="userName" class="block text-sm font-bold text-slate-800 mb-2">
-          응답자 성함 (필수 입력) <span class="text-rose-500">*</span>
-        </label>
-        <input type="text" id="userName" placeholder="성함을 입력해 주세요 (예: 홍길동)"
-          class="w-full sm:w-80 bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
-      </div>
-    </section>
-
-    <form id="tkiForm" class="space-y-4 no-print"></form>
-
-    <div class="mt-8 text-center no-print">
-      <button type="button" id="submitBtn" onclick="submitSurvey()"
-        class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base px-8 py-4 rounded-xl shadow-md transition cursor-pointer">
-        결과 제출 및 확인하기
-      </button>
-      <p id="statusMsg" class="text-sm text-slate-500 mt-3"></p>
-    </div>
-
-    <section id="resultSection" class="hidden mt-10 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-6 mb-6">
-        <div>
-          <span class="inline-block bg-emerald-50 text-emerald-700 text-xs font-bold px-2.5 py-1 rounded-md mb-2">DIAGNOSIS REPORT (30문항)</span>
-          <h2 id="resultTitle" class="text-2xl sm:text-3xl font-extrabold text-slate-900"></h2>
-          <p id="resultDate" class="text-xs text-slate-500 mt-1"></p>
-        </div>
-        <button type="button" onclick="window.print()"
-          class="no-print bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold px-4 py-2.5 rounded-lg transition cursor-pointer">
-          결과 인쇄 / PDF 저장
-        </button>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-        <div id="primaryCard" class="rounded-xl border-2 border-indigo-600 bg-indigo-50/30 p-5"></div>
-        <div id="secondaryCard" class="rounded-xl border border-slate-200 bg-slate-50/60 p-5"></div>
-      </div>
-
-      <div class="bg-slate-50 rounded-xl border border-slate-200 p-5">
-        <h3 class="text-sm font-bold text-slate-800 mb-4">5가지 갈등 대응 유형별 점수 분포 (유형별 30점 만점)</h3>
-        <div id="scoreBars" class="space-y-3.5"></div>
-      </div>
-    </section>
-  </main>
-
-  <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSIFy6VAe4dDcZx5cBckhKyoLsefEtnDpz9JlW0we7P6wiyufiyqS6EokUw6mstvkSwQ/exec";
-
-    const questions = [
-      { id: 1,  type: "competing",     text: "내 주장이 옳다고 확신하면 끝까지 밀어붙여 관철하는 편이다." },
-      { id: 2,  type: "collaborating", text: "갈등이 생기면 양쪽의 모든 우려와 욕구를 만족시킬 새로운 대안을 찾으려 애쓴다." },
-      { id: 3,  type: "compromising",  text: "서로 한 발씩 양보해서 중간 지점에서 빠르게 합의하는 것이 현실적이라고 생각한다." },
-      { id: 4,  type: "avoiding",      text: "불필요한 마찰을 피하기 위해 갈등 상황을 모른 척하거나 뒤로 미루는 편이다." },
-      { id: 5,  type: "accommodating", text: "관계가 틀어지는 것보다는 내가 손해를 보더라도 상대의 의견을 따라주는 편이다." },
-
-      { id: 6,  type: "competing",     text: "논쟁이 벌어지면 상대방을 설득해 내가 이겨야 직성이 풀린다." },
-      { id: 7,  type: "collaborating", text: "문제의 핵심 원인을 함께 파헤쳐 근본적인 해결책을 모색하는 데 시간을 아끼지 않는다." },
-      { id: 8,  type: "compromising",  text: "내 요구의 절반을 얻기 위해 상대방의 요구도 절반 정도는 받아들인다." },
-      { id: 9,  type: "avoiding",      text: "긴장감이 흐르는 자리에서는 내 의견을 굳이 꺼내지 않고 침묵을 지킨다." },
-      { id: 10, type: "accommodating", text: "상대방이 간절히 원하는 일이라면 내 입장을 접고 기꺼이 양보한다." },
-
-      { id: 11, type: "competing",     text: "결정이 시급하거나 원칙이 걸린 문제에서는 타협 없이 단호하게 밀고 나간다." },
-      { id: 12, type: "collaborating", text: "서로 다른 시각을 가진 사람들과 머리를 맞대고 최선의 공동 목표를 세우려 한다." },
-      { id: 13, type: "compromising",  text: "모두가 100% 만족할 수 없다면 적당한 선에서 절충안을 제안해 마무리한다." },
-      { id: 14, type: "avoiding",      text: "시간이 지나면 자연스럽게 해결될 문제라고 여기며 당장 부딪치지 않는다." },
-      { id: 15, type: "accommodating", text: "상대방의 자존심이나 기분을 상하게 하지 않으려 내 주장을 굽히는 경우가 많다." },
-
-      { id: 16, type: "competing",     text: "회의나 토론에서 내 논리가 관철되도록 강하게 어필하는 편이다." },
-      { id: 17, type: "collaborating", text: "갈등이 생기면 숨기는 것 없이 솔직하게 모든 정보를 공유하며 대화를 나눈다." },
-      { id: 18, type: "compromising",  text: "서로 주고받는(Give & Take) 공정한 교환 조건을 제시해 타협점을 찾는다." },
-      { id: 19, type: "avoiding",      text: "감정싸움이 일어날 만한 민감한 주제는 가급적 화제에서 피하려고 한다." },
-      { id: 20, type: "accommodating", text: "화목한 분위기를 유지하는 것이 내 주장을 관철하는 것보다 훨씬 중요하다." },
-
-      { id: 21, type: "competing",     text: "목표 달성을 위해서라면 반대 의견을 무릅쓰고라도 내 방식대로 추진한다." },
-      { id: 22, type: "collaborating", text: "상대방의 입장도 충분히 존중하면서 내 의견도 반영되는 윈-윈(Win-Win) 방안을 찾는다." },
-      { id: 23, type: "compromising",  text: "의견이 팽팽히 맞설 때는 서로 조금씩 양보하자고 중재안을 먼저 내놓는다." },
-      { id: 24, type: "avoiding",      text: "내가 개입해서 복잡해질 것 같은 일에는 애초에 발을 들이지 않으려 한다." },
-      { id: 25, type: "accommodating", text: "상대방이 강하게 주장하면 '그렇게 합시다'라며 순순히 동의해 주는 편이다." },
-
-      { id: 26, type: "competing",     text: "경쟁적인 상황에서는 양보하기보다 주도권을 쥐고 상황을 통제하려 한다." },
-      { id: 27, type: "collaborating", text: "의견 차이를 걸림돌이 아니라 더 나은 아이디어를 만드는 기회로 삼아 끝까지 조율한다." },
-      { id: 28, type: "compromising",  text: "완벽한 해결책은 아니더라도 당장 실행 가능한 절충안을 택해 갈등을 매듭짓는다." },
-      { id: 29, type: "avoiding",      text: "상대방과 부딪칠 것 같으면 그 자리를 피하거나 다음 기회로 대화를 미룬다." },
-      { id: 30, type: "accommodating", text: "상대방의 바람을 들어주는 것이 관계를 지키는 최선의 방법이라고 느낀다." }
-    ];
-
-    const typeMeta = {
-      competing: {
-        name: "경쟁형 (Competing)",
-        tagline: '원칙과 속도의 해결사 — "내가 이겨야 한다"',
-        desc: "자신의 목표와 원칙을 관철하기 위해 권력, 논리, 추진력을 적극적으로 사용합니다. 위기 상황이나 신속한 결단이 필요할 때 강점을 발휘합니다."
-      },
-      collaborating: {
-        name: "협력형 (Collaborating)",
-        tagline: '상생과 혁신의 설계자 — "우리 둘 다 이기는 길을 찾자"',
-        desc: "양측의 핵심 욕구와 우려를 모두 충족시키는 창의적인 제3의 대안을 찾습니다. 깊은 신뢰 구축과 근본적 문제 해결에 탁월합니다."
-      },
-      compromising: {
-        name: "타협형 (Compromising)",
-        tagline: '실용적 균형의 조율자 — "반씩 양보해서 빨리 합의하자"',
-        desc: "서로 조금씩 양보하여 모두가 수용할 수 있는 현실적 중간 지점을 신속하게 찾아냅니다. 시간이 제한적이거나 대등한 관계에서 효율적입니다."
-      },
-      avoiding: {
-        name: "회피형 (Avoiding)",
-        tagline: '신중한 관찰자 — "지금은 부딪치지 않는 게 낫다"',
-        desc: "불필요한 감정 소모나 즉각적인 충돌을 피하고 한발 물러서서 상황을 지켜봅니다. 사소한 문제이거나 감정을 가라앉힐 냉각기가 필요할 때 유용합니다."
-      },
-      accommodating: {
-        name: "수용형 (Accommodating)",
-        tagline: '관계 중심의 배려자 — "상대방의 뜻을 먼저 존중하자"',
-        desc: "자신의 이익보다 상대방의 입장과 관계의 조화를 우선시하며 기꺼이 양보합니다. 신뢰를 쌓거나 상대에게 더 중요한 사안일 때 빛을 발합니다."
-      }
-    };
-
-    const labels = ["전혀 아님", "별로 아님", "보통", "자주 그럼", "항상 그럼"];
-
-    const formEl = document.getElementById("tkiForm");
-    questions.forEach((q) => {
-      const card = document.createElement("div");
-      card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm";
-      card.innerHTML = `
-        <div class="flex items-start gap-3 mb-4">
-          <span class="bg-indigo-50 text-indigo-600 font-extrabold text-xs px-2.5 py-1 rounded-md shrink-0 mt-0.5">Q${q.id}</span>
-          <p class="font-bold text-slate-800 text-sm sm:text-base leading-snug">${q.text}</p>
-        </div>
-        <div class="grid grid-cols-5 gap-2">
-          ${[1, 2, 3, 4, 5].map((val) => `
-            <label class="option-card cursor-pointer">
-              <input type="radio" name="q_${q.id}" value="${val}" class="sr-only" onchange="updateProgress()" />
-              <div class="border border-slate-200 hover:border-indigo-300 rounded-xl py-2.5 px-1 text-center transition">
-                <div class="font-extrabold text-sm sm:text-base">${val}</div>
-                <span class="block text-[10px] sm:text-xs text-slate-500 mt-0.5">${labels[val - 1]}</span>
-              </div>
-            </label>
-          `).join("")}
-        </div>
-      `;
-      formEl.appendChild(card);
-    });
-
-    function updateProgress() {
-      let answered = 0;
-      questions.forEach((q) => {
-        if (document.querySelector(`input[name="q_${q.id}"]:checked`)) answered++;
-      });
-      const pct = Math.round((answered / questions.length) * 100);
-      document.getElementById("progressBar").style.width = pct + "%";
-      document.getElementById("progressText").textContent = `${answered} / ${questions.length} 문항 완료`;
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
     }
-
-    function resetSurvey() {
-      if (!confirm("선택한 모든 응답을 초기화하시겠습니까?")) return;
-      document.getElementById("tkiForm").reset();
-      document.getElementById("userName").value = "";
-      document.getElementById("resultSection").classList.add("hidden");
-      document.getElementById("statusMsg").textContent = "";
-      const btn = document.getElementById("submitBtn");
-      btn.disabled = false;
-      btn.textContent = "결과 제출 및 확인하기";
-      updateProgress();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--primary);
+      border-radius: 12px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-
-    async function submitSurvey() {
-      const name = document.getElementById("userName").value.trim();
-      if (!name) {
-        alert("응답자 성함을 입력해 주세요.");
-        document.getElementById("userName").focus();
-        return;
-      }
-
-      const scores = { competing: 0, collaborating: 0, compromising: 0, avoiding: 0, accommodating: 0 };
-      for (const q of questions) {
-        const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
-        if (!checked) {
-          alert(`Q${q.id}번 문항에 아직 응답하지 않으셨습니다.`);
-          document.querySelector(`input[name="q_${q.id}"]`).closest(".bg-white").scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
-        scores[q.type] += parseInt(checked.value, 10);
-      }
-
-      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
-      const primaryKey = sorted[0][0];
-      const secondaryKey = sorted[1][0];
-
-      const btn = document.getElementById("submitBtn");
-      const statusMsg = document.getElementById("statusMsg");
-      btn.disabled = true;
-      btn.textContent = "결과 저장 및 분석 중...";
-
-      const payload = {
-        name: name,
-        competing: scores.competing,
-        collaborating: scores.collaborating,
-        compromising: scores.compromising,
-        avoiding: scores.avoiding,
-        accommodating: scores.accommodating,
-        primary: typeMeta[primaryKey].name.split(" ")[0],
-        secondary: typeMeta[secondaryKey].name.split(" ")[0]
-      };
-
-      try {
-        if (SCRIPT_URL && SCRIPT_URL.startsWith("https://")) {
-          await fetch(SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify(payload)
-          });
-        }
-        statusMsg.textContent = "응답이 성공적으로 저장되었습니다.";
-      } catch (err) {
-        console.error(err);
-        statusMsg.textContent = "결과가 화면에 표시되었습니다.";
-      }
-
-      btn.disabled = false;
-      btn.textContent = "제출 완료 (결과 다시 보기)";
-      renderResult(name, scores, sorted);
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      word-break: keep-all;
     }
-
-    function renderResult(name, scores, sorted) {
-      const primaryKey = sorted[0][0];
-      const secondaryKey = sorted[1][0];
-
-      document.getElementById("resultTitle").textContent = `${name} 님의 갈등 대응 유형 분석 결과`;
-      const now = new Date();
-      document.getElementById("resultDate").textContent = `진단 일시: ${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`;
-
-      document.getElementById("primaryCard").innerHTML = `
-        <div class="flex items-center justify-between mb-2">
-          <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-md">1순위 주력 유형</span>
-          <span class="text-indigo-700 font-extrabold text-lg">${scores[primaryKey]} / 30점</span>
-        </div>
-        <h3 class="text-xl font-extrabold text-slate-900 mt-2">${typeMeta[primaryKey].name}</h3>
-        <p class="text-xs font-bold text-indigo-600 mt-1 mb-3">${typeMeta[primaryKey].tagline}</p>
-        <p class="text-sm text-slate-600 leading-relaxed">${typeMeta[primaryKey].desc}</p>
-      `;
-
-      document.getElementById("secondaryCard").innerHTML = `
-        <div class="flex items-center justify-between mb-2">
-          <span class="bg-slate-600 text-white text-xs font-bold px-2.5 py-1 rounded-md">2순위 보조 유형</span>
-          <span class="text-slate-700 font-extrabold text-lg">${scores[secondaryKey]} / 30점</span>
-        </div>
-        <h3 class="text-xl font-extrabold text-slate-900 mt-2">${typeMeta[secondaryKey].name}</h3>
-        <p class="text-xs font-bold text-slate-600 mt-1 mb-3">${typeMeta[secondaryKey].tagline}</p>
-        <p class="text-sm text-slate-600 leading-relaxed">${typeMeta[secondaryKey].desc}</p>
-      `;
-
-      const barsEl = document.getElementById("scoreBars");
-      barsEl.innerHTML = sorted.map(([key, val]) => {
-        const pct = Math.round((val / 30) * 100);
-        return `
-          <div>
-            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-              <span class="text-slate-700">${typeMeta[key].name}</span>
-              <span class="text-indigo-600">${val}점 / 30점</span>
-            </div>
-            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-              <div class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const resSec = document.getElementById("resultSection");
-      resSec.classList.remove("hidden");
-      resSec.scrollIntoView({ behavior: "smooth" });
+    .desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+      word-break: keep-all;
     }
-  </script>
-</body>
-</html>
+    .guide-box {
+      background: var(--accent-bg);
+      border-left: 4px solid var(--primary);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+      word-break: keep-all;
+    }
+    .progress-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(248, 250, 252, 0.95);
+      backdrop-filter: blur(4px);
+      padding: 10px 0;
+      margin-bottom: 12px;
+    }
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.25s ease;
+    }
+    .progress-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: right;
+      margin-top: 4px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .card.unanswered {
+      border-color: #ef4444;
+      background-color: #fef2f2;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+      word-break: keep-all;
+    }
+    .option-label:last-child { margin-bottom: 0; }
+    .option-label:hover {
+      border-color: var(--primary);
+      background: var(--accent-bg);
+    }
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      transform: scale(1.15);
+      flex-shrink: 0;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 15px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: #475569;
+      margin-top: 10px;
+    }
+    .btn-secondary:hover { background: #334155; }
+
+    /* 결과 영역 */
+    #result-section { display: none; }
+    .primary-type-box {
+      background: var(--accent-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+    .primary-type-title {
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .primary-type-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .result
