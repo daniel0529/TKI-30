@@ -14,7 +14,6 @@
       --muted: #64748b;
       --border: #e2e8f0;
       --accent-bg: #eff6ff;
-      --top-badge: #1e40af;
     }
     * { box-sizing: border-box; }
     body {
@@ -25,10 +24,7 @@
       margin: 0;
       padding: 20px 16px 60px;
     }
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-    }
+    .container { max-width: 760px; margin: 0 auto; }
     header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -38,17 +34,8 @@
       margin-bottom: 20px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
-    h1 {
-      margin: 0 0 12px;
-      font-size: 1.5rem;
-      word-break: keep-all;
-    }
-    .desc {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin: 0;
-      word-break: keep-all;
-    }
+    h1 { margin: 0 0 12px; font-size: 1.5rem; word-break: keep-all; }
+    .desc { color: var(--muted); font-size: 0.95rem; margin: 0; word-break: keep-all; }
     .guide-box {
       background: var(--accent-bg);
       border-left: 4px solid var(--primary);
@@ -68,25 +55,9 @@
       padding: 10px 0;
       margin-bottom: 12px;
     }
-    .progress-bar-bg {
-      width: 100%;
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--primary);
-      transition: width 0.25s ease;
-    }
-    .progress-text {
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-align: right;
-      margin-top: 4px;
-    }
+    .progress-bar-bg { width: 100%; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--primary); transition: width 0.25s ease; }
+    .progress-text { font-size: 0.85rem; color: var(--muted); text-align: right; margin-top: 4px; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -95,16 +66,8 @@
       margin-bottom: 14px;
       box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
-    .card.unanswered {
-      border-color: #ef4444;
-      background-color: #fef2f2;
-    }
-    .q-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--primary);
-      margin-bottom: 12px;
-    }
+    .card.unanswered { border-color: #ef4444; background-color: #fef2f2; }
+    .q-title { font-weight: 700; font-size: 0.95rem; color: var(--primary); margin-bottom: 12px; }
     .option-label {
       display: flex;
       align-items: flex-start;
@@ -119,24 +82,10 @@
       word-break: keep-all;
     }
     .option-label:last-child { margin-bottom: 0; }
-    .option-label:hover {
-      border-color: var(--primary);
-      background: var(--accent-bg);
-    }
-    .option-label input[type="radio"] {
-      margin-top: 4px;
-      accent-color: var(--primary);
-      transform: scale(1.15);
-      flex-shrink: 0;
-    }
-    .meta-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 600px) {
-      .meta-grid { grid-template-columns: 1fr; }
-    }
+    .option-label:hover { border-color: var(--primary); background: var(--accent-bg); }
+    .option-label input[type="radio"] { margin-top: 4px; accent-color: var(--primary); transform: scale(1.15); flex-shrink: 0; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .meta-grid { grid-template-columns: 1fr; } }
     input[type="text"] {
       width: 100%;
       padding: 10px 12px;
@@ -159,13 +108,10 @@
       margin-top: 10px;
     }
     .btn:hover { background: var(--primary-hover); }
-    .btn-secondary {
-      background: #475569;
-      margin-top: 10px;
-    }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-secondary { background: #475569; margin-top: 10px; }
     .btn-secondary:hover { background: #334155; }
 
-    /* 결과 영역 */
     #result-section { display: none; }
     .primary-type-box {
       background: var(--accent-bg);
@@ -175,20 +121,9 @@
       margin-bottom: 22px;
       word-break: keep-all;
     }
-    .primary-type-title {
-      font-size: 0.9rem;
-      color: var(--primary);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .primary-type-value {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .result-row {
-      margin-bottom: 18px;
-    }
+    .primary-type-title { font-size: 0.9rem; color: var(--primary); font-weight: 700; margin-bottom: 4px; }
+    .primary-type-value { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .result-row { margin-bottom: 18px; }
     .result-header {
       display: flex;
       justify-content: space-between;
@@ -199,35 +134,21 @@
       margin-bottom: 6px;
       font-size: 0.95rem;
     }
-    .bar-track {
-      width: 100%;
-      height: 16px;
-      background: var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 8px;
-      transition: width 0.5s ease;
-    }
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-left: 6px;
-    }
+    .bar-track { width: 100%; height: 16px; background: var(--border); border-radius: 8px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 8px; transition: width 0.5s ease; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-left: 6px; }
     .badge-high { background: #dbeafe; color: #1e40af; }
     .badge-mid { background: #f1f5f9; color: #475569; }
     .badge-low { background: #fee2e2; color: #991b1b; }
-    .type-desc {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 5px;
-      word-break: keep-all;
+    .type-desc { font-size: 0.88rem; color: var(--muted); margin-top: 5px; word-break: keep-all; }
+    .status-msg {
+      font-size: 0.85rem;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      background: #f0fdf4;
+      color: #166534;
+      border: 1px solid #bbf7d0;
     }
     .alert-box {
       display: none;
@@ -240,12 +161,7 @@
       font-size: 0.9rem;
       font-weight: 600;
     }
-    footer {
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 28px;
-    }
+    footer { text-align: center; font-size: 0.82rem; color: var(--muted); margin-top: 28px; }
   </style>
 </head>
 <body>
@@ -284,11 +200,12 @@
       <form id="tki-form"></form>
 
       <div class="alert-box" id="alert-box">응답하지 않은 문항이 있습니다. 붉게 표시된 문항을 확인해 주세요.</div>
-      <button type="button" class="btn" onclick="calculateResult()">진단 결과 확인하기</button>
+      <button type="button" class="btn" id="submit-btn" onclick="calculateResult()">진단 결과 확인 및 제출하기</button>
     </div>
 
     <div id="result-section">
       <div class="card">
+        <div class="status-msg" id="save-status">결과를 처리 중입니다...</div>
         <h2 id="result-title" style="margin-top:0; word-break:keep-all;">진단 결과 리포트</h2>
         <div class="primary-type-box">
           <div class="primary-type-title">나의 주력 갈등관리 유형 (최고점 기준)</div>
@@ -308,7 +225,8 @@
   </div>
 
   <script>
-    // 유형 코드: COMP(경쟁), COLL(협력), CPRM(타협), AVOI(회피), ACCO(수용)
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSIFy6VAe4dDcZx5cBckhKyoLsefEtnDpz9JlW0we7P6wiyufiyqS6EokUw6mstvkSwQ/exec";
+
     const QUESTIONS = [
       { id: 1,  a: { text: "상대방이 스스로 문제를 해결하도록 맡겨두는 편이다.", type: "AVOI" }, b: { text: "양쪽 모두 동의할 수 있는 지점을 찾으려고 노력한다.", type: "COLL" } },
       { id: 2,  a: { text: "타협할 수 있는 중간 지점을 찾으려 한다.", type: "CPRM" }, b: { text: "상대방과 나 양쪽의 관심사를 모두 다루려고 시도한다.", type: "COLL" } },
@@ -380,6 +298,32 @@
       document.getElementById("progress-text").textContent = `${answered} / ${QUESTIONS.length} 문항 완료 (${pct}%)`;
     }
 
+    async function sendToGoogleSheet(payload) {
+      const statusEl = document.getElementById("save-status");
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("여기에_복사한")) {
+        statusEl.textContent = "※ 구글 시트 URL이 아직 설정되지 않아 현재 화면에만 결과가 표시됩니다.";
+        statusEl.style.background = "#fefce8";
+        statusEl.style.color = "#854d0e";
+        statusEl.style.borderColor = "#fef08a";
+        return;
+      }
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        statusEl.textContent = "✓ 진단 결과가 진안군가족센터 집계 시트에 정상적으로 저장되었습니다.";
+      } catch (err) {
+        statusEl.textContent = "⚠ 시트 전송 중 네트워크 오류가 발생했습니다. 아래 '결과 텍스트 복사하기'로 제출해 주세요.";
+        statusEl.style.background = "#fef2f2";
+        statusEl.style.color = "#991b1b";
+        statusEl.style.borderColor = "#fecaca";
+      }
+    }
+
     function calculateResult() {
       const scores = { COMP: 0, COLL: 0, CPRM: 0, AVOI: 0, ACCO: 0 };
       let firstUnanswered = null;
@@ -408,7 +352,6 @@
       const org = document.getElementById("user-org").value.trim();
       document.getElementById("result-title").textContent = `[진안군가족센터] ${name}${org ? ` (${org})` : ""}님의 TKI 진단 결과`;
 
-      // 최고점 유형 판별 (동점 처리 포함)
       const maxScore = Math.max(...Object.values(scores));
       const topKeys = Object.keys(scores).filter(k => scores[k] === maxScore);
       const topNames = topKeys.map(k => `${TYPE_META[k].name} (${scores[k]}점)`).join(", ");
@@ -457,6 +400,18 @@
       });
 
       lastSummaryText = summaryLines.join("\n");
+
+      sendToGoogleSheet({
+        name: name,
+        org: org,
+        topType: topNames,
+        COMP: scores.COMP,
+        COLL: scores.COLL,
+        CPRM: scores.CPRM,
+        AVOI: scores.AVOI,
+        ACCO: scores.ACCO
+      });
+
       document.getElementById("survey-section").style.display = "none";
       document.getElementById("result-section").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
