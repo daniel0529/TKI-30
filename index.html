@@ -36,7 +36,6 @@
 </head>
 <body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-  <!-- 상단 고정 네비게이션 & 진행률 바 -->
   <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 text-white no-print">
     <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3">
@@ -54,7 +53,6 @@
   </header>
 
   <main class="max-w-4xl mx-auto px-4 py-8 sm:py-10">
-    <!-- 기관 공식 진단 안내 카드 -->
     <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden mb-8 no-print">
       <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 px-6 sm:px-9 py-7 text-white">
         <div class="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-indigo-200 text-xs font-semibold px-3 py-1 rounded-full mb-3">
@@ -71,7 +69,6 @@
       </div>
 
       <div class="p-6 sm:p-8 space-y-6">
-        <!-- 응답 유의사항 및 척도 안내 -->
         <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center bg-slate-50 rounded-xl border border-slate-200/80 p-5">
           <div class="md:col-span-5 space-y-1.5">
             <h2 class="text-xs font-extrabold text-slate-500 uppercase tracking-wider">응답 가이드 (5점 리커트 척도)</h2>
@@ -103,7 +100,6 @@
           </div>
         </div>
 
-        <!-- 응답자 정보 입력 -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-indigo-50/60 border border-indigo-100 rounded-xl p-4 sm:p-5">
           <div>
             <label for="userName" class="block text-sm font-bold text-slate-900">
@@ -117,10 +113,8 @@
       </div>
     </section>
 
-    <!-- 30문항 설문 영역 -->
     <form id="tkiForm" class="space-y-4 no-print"></form>
 
-    <!-- 제출 액션 영역 -->
     <div class="mt-9 text-center no-print">
       <button type="button" id="submitBtn" onclick="submitSurvey()"
         class="bg-gradient-to-r from-slate-900 to-indigo-900 hover:from-slate-800 hover:to-indigo-800 text-white font-bold text-base px-10 py-4 rounded-xl shadow-lg transition cursor-pointer">
@@ -129,11 +123,7 @@
       <p id="statusMsg" class="text-sm font-medium text-slate-600 mt-3"></p>
     </div>
 
-    <!-- ===================================================================== -->
-    <!-- 전문가용 개인별 진단 결과 리포트 섹션                                   -->
-    <!-- ===================================================================== -->
     <section id="resultSection" class="hidden mt-10 bg-white rounded-2xl border border-slate-200 shadow-md overflow-hidden">
-      <!-- 리포트 상단 공식 헤더 -->
       <div class="bg-slate-900 text-white px-6 sm:px-9 py-7 flex flex-wrap items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2 text-indigo-300 text-xs font-bold tracking-wider uppercase mb-1.5">
@@ -149,18 +139,14 @@
       </div>
 
       <div class="p-6 sm:p-9 space-y-8">
-        <!-- 1. 핵심 요약 배너 (1순위 + 2순위 조합 해석) -->
         <div id="comboSummary" class="bg-gradient-to-r from-indigo-50 to-slate-50 border border-indigo-100 rounded-xl p-5 sm:p-6"></div>
 
-        <!-- 2. 1순위 주력 유형 & 2순위 보조 유형 심층 분석 카드 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div id="primaryCard" class="rounded-2xl border-2 border-indigo-900 bg-white p-6 shadow-xs"></div>
           <div id="secondaryCard" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6"></div>
         </div>
 
-        <!-- 3. 5대 유형 정량 점수 분포 & TKI 2차원 좌표 분석 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- 왼쪽: 5대 유형 점수 막대 그래프 (7칸) -->
           <div class="lg:col-span-7 bg-slate-50 rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between">
             <div>
               <div class="flex items-center justify-between mb-4">
@@ -178,7 +164,6 @@
             </div>
           </div>
 
-          <!-- 오른쪽: TKI 2차원 좌표 맵 (5칸) -->
           <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200/90 p-6 flex flex-col justify-between">
             <div>
               <h3 class="text-sm font-extrabold text-slate-900 mb-1">TKI 2차원 갈등 대응 좌표</h3>
@@ -189,7 +174,6 @@
           </div>
         </div>
 
-        <!-- 4. 리포트 하단 전문가 코멘트 -->
         <div class="bg-slate-900 text-slate-200 rounded-xl p-5 sm:p-6 text-xs sm:text-sm leading-relaxed">
           <div class="font-bold text-white mb-1.5">진단 해석 안내 (진안군가족센터 갈등관리 교육 가이드)</div>
           <p class="text-slate-300">
@@ -203,7 +187,6 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSIFy6VAe4dDcZx5cBckhKyoLsefEtnDpz9JlW0we7P6wiyufiyqS6EokUw6mstvkSwQ/exec";
 
-    // 전문가 표준 30문항 (5개 유형 × 6문항 균형 교차 배치)
     const questions = [
       { id: 1,  type: "competing",     text: "내 판단이 정확하다고 확신하면 반대 의견이 있어도 내 주장을 끝까지 관철한다." },
       { id: 2,  type: "collaborating", text: "의견이 다를 때 양쪽 모두의 핵심 욕구를 충족시킬 새로운 제3의 대안을 찾으려 애쓴다." },
@@ -242,7 +225,6 @@
       { id: 30, type: "accommodating", text: "갈등이 길어져 관계가 어색해지는 것보다는 내가 한 발 물러서서 맞춰주는 편이 마음 편하다." }
     ];
 
-    // 전문가용 상세 유형 프로파일 데이터
     const typeMeta = {
       competing: {
         short: "경쟁형",
@@ -293,7 +275,6 @@
 
     const labels = ["전혀 아님", "그렇지 않음", "보통이다", "그런 편임", "항상 그럼"];
 
-    // 문항 렌더링
     const formEl = document.getElementById("tkiForm");
     questions.forEach((q) => {
       const card = document.createElement("div");
@@ -416,7 +397,6 @@
       const now = new Date();
       document.getElementById("resultDate").textContent = `진단 일시: ${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')} | 표준 30문항 척도`;
 
-      // 종합 조합 코멘트
       document.getElementById("comboSummary").innerHTML = `
         <div class="text-xs font-extrabold text-indigo-700 uppercase tracking-wider mb-1">종합 프로파일 요약</div>
         <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
@@ -424,7 +404,6 @@
         </p>
       `;
 
-      // 1순위 심층 카드
       document.getElementById("primaryCard").innerHTML = `
         <div class="flex items-center justify-between mb-3">
           <span class="bg-indigo-900 text-white text-xs font-bold px-3 py-1 rounded-md">1순위 주력 전략</span>
@@ -440,7 +419,6 @@
         </div>
       `;
 
-      // 2순위 심층 카드
       document.getElementById("secondaryCard").innerHTML = `
         <div class="flex items-center justify-between mb-3">
           <span class="bg-slate-700 text-white text-xs font-bold px-3 py-1 rounded-md">2순위 보조 전략</span>
@@ -456,7 +434,6 @@
         </div>
       `;
 
-      // 5대 유형 막대 그래프
       const barsEl = document.getElementById("scoreBars");
       barsEl.innerHTML = sorted.map(([key, val], idx) => {
         const pct = Math.round((val / 30) * 100);
@@ -477,23 +454,19 @@
         `;
       }).join("");
 
-      // TKI 2차원 좌표 계산 (자기주장성 Y축 vs 협력성 X축)
       const assertiveness = ((scores.competing + scores.collaborating) - (scores.avoiding + scores.accommodating) + 48) / 96;
       const cooperativeness = ((scores.collaborating + scores.accommodating) - (scores.competing + scores.avoiding) + 48) / 96;
       const posX = Math.min(88, Math.max(12, Math.round(cooperativeness * 100)));
       const posY = Math.min(88, Math.max(12, Math.round((1 - assertiveness) * 100)));
 
       document.getElementById("tkiMatrix").innerHTML = `
-        <!-- 십자 축 -->
         <div class="absolute inset-x-3 top-1/2 h-px bg-slate-300"></div>
         <div class="absolute inset-y-3 left-1/2 w-px bg-slate-300"></div>
-        <!-- 4사분면 라벨 -->
         <span class="absolute top-2.5 left-3 text-[11px] font-bold text-slate-500">경쟁형</span>
         <span class="absolute top-2.5 right-3 text-[11px] font-bold text-indigo-700">협력형</span>
         <span class="absolute bottom-2.5 left-3 text-[11px] font-bold text-slate-500">회피형</span>
         <span class="absolute bottom-2.5 right-3 text-[11px] font-bold text-slate-500">수용형</span>
         <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-1.5 py-0.5 text-[10px] font-bold text-slate-400 border border-slate-200 rounded">타협형</span>
-        <!-- 내 좌표 포인트 -->
         <div class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center transition-all duration-500" style="left: ${posX}%; top: ${posY}%;">
           <span class="w-4 h-4 rounded-full bg-rose-600 ring-4 ring-rose-200 shadow"></span>
           <span class="mt-1 bg-slate-900 text-white text-[10px] font-bold px-1.5 py-0.5 rounded whitespace-nowrap shadow">내 위치</span>
