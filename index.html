@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>진안군가족센터 TKI 갈등 대응 유형 자가진단 테스트 (30문항)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; background-color: #f8fafc; }
+    .option-card input:checked + div {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .option-card input:checked + div span { color: #e0e7ff; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #ffffff; }
+      #resultSection { box-shadow: none !important; border: 1px solid #e2e8f0; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- 상단 고정 진행률 바 -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <span class="bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-md tracking-wide">TKI</span>
+        <span class="font-bold text-slate-800 text-sm sm:text-base tracking-tight">진안군가족센터 갈등 대응 유형 자가진단</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-24 sm:w-36 h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progressText" class="text-xs sm:text-sm font-bold text-indigo-600 whitespace-nowrap">0 / 30 문항 완료</span>
+        <button type="button" onclick="resetSurvey()" class="text-xs text-slate-500 hover:text-slate-800 border border-slate-300 rounded-md px-2.5 py-1 transition">초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-8">
+    <!-- 안내 헤더 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-6 no-print">
+      <div class="inline-block bg-indigo-50 text-indigo-600 text-xs font-bold px-3 py-1 rounded-full mb-3">
+        Thomas-Kilmann Conflict Mode Instrument (30문항 심화형)
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+        진안군가족센터 TKI 갈등 대응 유형 자가진단 테스트
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+        평소 의견 충돌이나 갈등 상황이 발생했을 때 <strong>내가 실제로 취하는 행동</strong>을 떠올리며 아래 30개 문항에 응답해 주세요. 정답은 없으며, 솔직하게 응답할수록 정확한 갈등 대응 프로필을 확인할 수 있습니다.
+      </p>
+
+      <!-- 척도 안내 -->
+      <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 mb-6">
+        <p class="text-xs font-bold text-slate-500 mb-3">응답 척도 안내 (1점 ~ 5점)</p>
+        <div class="grid grid-cols-5 gap-2 text-center">
+          <div class="bg-white border border-slate-200 rounded-lg py-2 px-1">
+            <div class="text-indigo-600 font-extrabold text-sm">1점</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">전혀 아님</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg py-2 px-1">
+            <div class="text-indigo-600 font-extrabold text-sm">2점</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">별로 아님</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg py-2 px-1">
+            <div class="text-indigo-600 font-extrabold text-sm">3점</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">보통</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg py-2 px-1">
+            <div class="text-indigo-600 font-extrabold text-sm">4점</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">자주 그럼</div>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-lg py-2 px-1">
+            <div class="text-indigo-600 font-extrabold text-sm">5점</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">항상 그럼</div>
+          </div>
+        </div>
+      </div>
