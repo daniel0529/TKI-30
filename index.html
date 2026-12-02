@@ -24,7 +24,6 @@
 </head>
 <body class="text-slate-800 antialiased">
 
-  <!-- 상단 고정 진행률 바 -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 no-print">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
       <div class="flex items-center gap-2.5">
@@ -42,7 +41,6 @@
   </header>
 
   <main class="max-w-3xl mx-auto px-4 py-8">
-    <!-- 안내 헤더 -->
     <section class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm mb-6 no-print">
       <div class="inline-block bg-indigo-50 text-indigo-600 text-xs font-bold px-3 py-1 rounded-full mb-3">
         Thomas-Kilmann Conflict Mode Instrument (30문항 심화형)
@@ -54,7 +52,6 @@
         평소 의견 충돌이나 갈등 상황이 발생했을 때 <strong>내가 실제로 취하는 행동</strong>을 떠올리며 아래 30개 문항에 응답해 주세요. 정답은 없으며, 솔직하게 응답할수록 정확한 갈등 대응 프로필을 확인할 수 있습니다.
       </p>
 
-      <!-- 척도 안내 -->
       <div class="bg-slate-50 rounded-xl border border-slate-200 p-4 mb-6">
         <p class="text-xs font-bold text-slate-500 mb-3">응답 척도 안내 (1점 ~ 5점)</p>
         <div class="grid grid-cols-5 gap-2 text-center">
@@ -81,7 +78,6 @@
         </div>
       </div>
 
-      <!-- 응답자 성함 입력 -->
       <div class="bg-indigo-50/60 rounded-xl border border-indigo-100 p-4">
         <label for="userName" class="block text-sm font-bold text-slate-800 mb-2">
           응답자 성함 (필수 입력) <span class="text-rose-500">*</span>
@@ -91,10 +87,8 @@
       </div>
     </section>
 
-    <!-- 30문항 리스트 영역 -->
     <form id="tkiForm" class="space-y-4 no-print"></form>
 
-    <!-- 제출 버튼 -->
     <div class="mt-8 text-center no-print">
       <button type="button" id="submitBtn" onclick="submitSurvey()"
         class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base px-8 py-4 rounded-xl shadow-md transition cursor-pointer">
@@ -103,7 +97,6 @@
       <p id="statusMsg" class="text-sm text-slate-500 mt-3"></p>
     </div>
 
-    <!-- 진단 결과 리포트 영역 -->
     <section id="resultSection" class="hidden mt-10 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
       <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-6 mb-6">
         <div>
@@ -117,13 +110,11 @@
         </button>
       </div>
 
-      <!-- 1순위 / 2순위 카드 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
         <div id="primaryCard" class="rounded-xl border-2 border-indigo-600 bg-indigo-50/30 p-5"></div>
         <div id="secondaryCard" class="rounded-xl border border-slate-200 bg-slate-50/60 p-5"></div>
       </div>
 
-      <!-- 5가지 유형 전체 점수 막대 그래프 (30점 만점) -->
       <div class="bg-slate-50 rounded-xl border border-slate-200 p-5">
         <h3 class="text-sm font-bold text-slate-800 mb-4">5가지 갈등 대응 유형별 점수 분포 (유형별 30점 만점)</h3>
         <div id="scoreBars" class="space-y-3.5"></div>
@@ -134,7 +125,6 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSIFy6VAe4dDcZx5cBckhKyoLsefEtnDpz9JlW0we7P6wiyufiyqS6EokUw6mstvkSwQ/exec";
 
-    // 유형별 6문항 × 5유형 = 총 30문항 (1~30번 고르게 배치)
     const questions = [
       { id: 1,  type: "competing",     text: "내 주장이 옳다고 확신하면 끝까지 밀어붙여 관철하는 편이다." },
       { id: 2,  type: "collaborating", text: "갈등이 생기면 양쪽의 모든 우려와 욕구를 만족시킬 새로운 대안을 찾으려 애쓴다." },
@@ -185,4 +175,178 @@
         desc: "양측의 핵심 욕구와 우려를 모두 충족시키는 창의적인 제3의 대안을 찾습니다. 깊은 신뢰 구축과 근본적 문제 해결에 탁월합니다."
       },
       compromising: {
-        name: "타협
+        name: "타협형 (Compromising)",
+        tagline: '실용적 균형의 조율자 — "반씩 양보해서 빨리 합의하자"',
+        desc: "서로 조금씩 양보하여 모두가 수용할 수 있는 현실적 중간 지점을 신속하게 찾아냅니다. 시간이 제한적이거나 대등한 관계에서 효율적입니다."
+      },
+      avoiding: {
+        name: "회피형 (Avoiding)",
+        tagline: '신중한 관찰자 — "지금은 부딪치지 않는 게 낫다"',
+        desc: "불필요한 감정 소모나 즉각적인 충돌을 피하고 한발 물러서서 상황을 지켜봅니다. 사소한 문제이거나 감정을 가라앉힐 냉각기가 필요할 때 유용합니다."
+      },
+      accommodating: {
+        name: "수용형 (Accommodating)",
+        tagline: '관계 중심의 배려자 — "상대방의 뜻을 먼저 존중하자"',
+        desc: "자신의 이익보다 상대방의 입장과 관계의 조화를 우선시하며 기꺼이 양보합니다. 신뢰를 쌓거나 상대에게 더 중요한 사안일 때 빛을 발합니다."
+      }
+    };
+
+    const labels = ["전혀 아님", "별로 아님", "보통", "자주 그럼", "항상 그럼"];
+
+    const formEl = document.getElementById("tkiForm");
+    questions.forEach((q) => {
+      const card = document.createElement("div");
+      card.className = "bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm";
+      card.innerHTML = `
+        <div class="flex items-start gap-3 mb-4">
+          <span class="bg-indigo-50 text-indigo-600 font-extrabold text-xs px-2.5 py-1 rounded-md shrink-0 mt-0.5">Q${q.id}</span>
+          <p class="font-bold text-slate-800 text-sm sm:text-base leading-snug">${q.text}</p>
+        </div>
+        <div class="grid grid-cols-5 gap-2">
+          ${[1, 2, 3, 4, 5].map((val) => `
+            <label class="option-card cursor-pointer">
+              <input type="radio" name="q_${q.id}" value="${val}" class="sr-only" onchange="updateProgress()" />
+              <div class="border border-slate-200 hover:border-indigo-300 rounded-xl py-2.5 px-1 text-center transition">
+                <div class="font-extrabold text-sm sm:text-base">${val}</div>
+                <span class="block text-[10px] sm:text-xs text-slate-500 mt-0.5">${labels[val - 1]}</span>
+              </div>
+            </label>
+          `).join("")}
+        </div>
+      `;
+      formEl.appendChild(card);
+    });
+
+    function updateProgress() {
+      let answered = 0;
+      questions.forEach((q) => {
+        if (document.querySelector(`input[name="q_${q.id}"]:checked`)) answered++;
+      });
+      const pct = Math.round((answered / questions.length) * 100);
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `${answered} / ${questions.length} 문항 완료`;
+    }
+
+    function resetSurvey() {
+      if (!confirm("선택한 모든 응답을 초기화하시겠습니까?")) return;
+      document.getElementById("tkiForm").reset();
+      document.getElementById("userName").value = "";
+      document.getElementById("resultSection").classList.add("hidden");
+      document.getElementById("statusMsg").textContent = "";
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = false;
+      btn.textContent = "결과 제출 및 확인하기";
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function submitSurvey() {
+      const name = document.getElementById("userName").value.trim();
+      if (!name) {
+        alert("응답자 성함을 입력해 주세요.");
+        document.getElementById("userName").focus();
+        return;
+      }
+
+      const scores = { competing: 0, collaborating: 0, compromising: 0, avoiding: 0, accommodating: 0 };
+      for (const q of questions) {
+        const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+        if (!checked) {
+          alert(`Q${q.id}번 문항에 아직 응답하지 않으셨습니다.`);
+          document.querySelector(`input[name="q_${q.id}"]`).closest(".bg-white").scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        scores[q.type] += parseInt(checked.value, 10);
+      }
+
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const primaryKey = sorted[0][0];
+      const secondaryKey = sorted[1][0];
+
+      const btn = document.getElementById("submitBtn");
+      const statusMsg = document.getElementById("statusMsg");
+      btn.disabled = true;
+      btn.textContent = "결과 저장 및 분석 중...";
+
+      const payload = {
+        name: name,
+        competing: scores.competing,
+        collaborating: scores.collaborating,
+        compromising: scores.compromising,
+        avoiding: scores.avoiding,
+        accommodating: scores.accommodating,
+        primary: typeMeta[primaryKey].name.split(" ")[0],
+        secondary: typeMeta[secondaryKey].name.split(" ")[0]
+      };
+
+      try {
+        if (SCRIPT_URL && SCRIPT_URL.startsWith("https://")) {
+          await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+        }
+        statusMsg.textContent = "응답이 성공적으로 저장되었습니다.";
+      } catch (err) {
+        console.error(err);
+        statusMsg.textContent = "결과가 화면에 표시되었습니다.";
+      }
+
+      btn.disabled = false;
+      btn.textContent = "제출 완료 (결과 다시 보기)";
+      renderResult(name, scores, sorted);
+    }
+
+    function renderResult(name, scores, sorted) {
+      const primaryKey = sorted[0][0];
+      const secondaryKey = sorted[1][0];
+
+      document.getElementById("resultTitle").textContent = `${name} 님의 갈등 대응 유형 분석 결과`;
+      const now = new Date();
+      document.getElementById("resultDate").textContent = `진단 일시: ${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`;
+
+      document.getElementById("primaryCard").innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <span class="bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-md">1순위 주력 유형</span>
+          <span class="text-indigo-700 font-extrabold text-lg">${scores[primaryKey]} / 30점</span>
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-900 mt-2">${typeMeta[primaryKey].name}</h3>
+        <p class="text-xs font-bold text-indigo-600 mt-1 mb-3">${typeMeta[primaryKey].tagline}</p>
+        <p class="text-sm text-slate-600 leading-relaxed">${typeMeta[primaryKey].desc}</p>
+      `;
+
+      document.getElementById("secondaryCard").innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <span class="bg-slate-600 text-white text-xs font-bold px-2.5 py-1 rounded-md">2순위 보조 유형</span>
+          <span class="text-slate-700 font-extrabold text-lg">${scores[secondaryKey]} / 30점</span>
+        </div>
+        <h3 class="text-xl font-extrabold text-slate-900 mt-2">${typeMeta[secondaryKey].name}</h3>
+        <p class="text-xs font-bold text-slate-600 mt-1 mb-3">${typeMeta[secondaryKey].tagline}</p>
+        <p class="text-sm text-slate-600 leading-relaxed">${typeMeta[secondaryKey].desc}</p>
+      `;
+
+      const barsEl = document.getElementById("scoreBars");
+      barsEl.innerHTML = sorted.map(([key, val]) => {
+        const pct = Math.round((val / 30) * 100);
+        return `
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+              <span class="text-slate-700">${typeMeta[key].name}</span>
+              <span class="text-indigo-600">${val}점 / 30점</span>
+            </div>
+            <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const resSec = document.getElementById("resultSection");
+      resSec.classList.remove("hidden");
+      resSec.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
